@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Gizemli Bahçenin Sırrı | Hikâye Değerlendirme</title>
+  <style>
+    :root {
+      --primary: #1976d2;
+      --primary-dark: #115293;
+      --primary-light: #e3f2fd;
+      --bg: #f4f8fb;
+      --card-bg: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --correct: #1e8e3e;
+      --correct-bg: #e6f4ea;
+      --wrong: #d93025;
+      --wrong-bg: #fce8e6;
+      --whatsapp: #25D366;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      padding: 16px 12px 60px;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-text-size-adjust: 100%;
+      line-height: 1.45;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .card.missing-error {
+      border: 2px solid var(--wrong);
+      box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.15);
+    }
+    .header-card { border-top: 10px solid var(--primary); }
+    h1 { margin: 0 0 8px 0; font-size: 1.45rem; line-height: 1.3; }
+    h2 { margin: 0 0 10px 0; font-size: 1.15rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+    .section-banner {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px 8px 0 0;
+      font-weight: 600;
+      font-size: 1.02rem;
+      margin: 24px 0 0 0;
+    }
+    .section-desc {
+      background: var(--primary-light);
+      color: #0d3c61;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-top: none;
+      margin-bottom: 14px;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .question-title { font-weight: 600; font-size: 0.98rem; }
+    .point-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #f1f3f4;
+      padding: 4px 9px;
+      border-radius: 12px;
+      white-space: nowrap;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .required-star { color: var(--wrong); margin-left: 2px; }
+
+    /* 16px: iOS Safari'nin odaklanınca yakınlaştırmasını engeller */
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 16px;
+      background-color: #fff;
+      color: var(--text);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    textarea { min-height: 72px; resize: vertical; font-family: inherit; }
+    select {
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 18px;
+      padding-right: 40px;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.15);
+    }
+    .grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .radio-group { display: flex; flex-direction: column; gap: 10px; }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      user-select: none;
+    }
+    .radio-label:active, .radio-label:hover { background: #f8f9fa; }
+    .radio-label input[type="radio"] {
+      width: 18px; height: 18px; margin: 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .word-chip {
+      background: var(--primary-light); color: var(--primary-dark);
+      border: 1px solid #bbdefb; border-radius: 16px;
+      padding: 6px 12px; font-size: 0.86rem; cursor: pointer; user-select: none;
+    }
+    .fill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .fill-row input[type="text"] { flex: 1 1 160px; max-width: 260px; }
+    .fill-label { font-size: 0.8rem; color: var(--muted); min-width: 100%; }
+
+    .feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .feedback.correct { display: block; background: var(--correct-bg); color: var(--correct); }
+    .feedback.wrong { display: block; background: var(--wrong-bg); color: var(--wrong); }
+    .feedback.info { display: block; background: var(--primary-light); color: #0d3c61; }
+
+    .validation-banner {
+      display: none;
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid #f5c2c0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .copy-status {
+      display: none;
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1px solid #a8dab5;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    button, .btn-link {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 22px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-appearance: none;
+    }
+    button:active, .btn-link:active { opacity: 0.85; }
+    .btn-whatsapp { background: var(--whatsapp); }
+    .btn-secondary { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    #resultCard { display: none; border-top: 10px solid var(--correct); }
+    .score-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 50px;
+      margin: 10px 0;
+    }
+    .score-breakdown { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .breakdown-pill {
+      background: var(--primary-light);
+      color: #0d3c61;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .report-preview {
+      width: 100%;
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      height: 280px;
+      margin-top: 12px;
+      color: #333;
+      resize: vertical;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .btn-row, .validation-banner { display: none !important; }
+      .report-preview { height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Başlık -->
+  <div class="card header-card">
+    <h1>GİZEMLİ BAHÇENİN SIRRI</h1>
+    <p class="subtitle">Hikâye Değerlendirme Etkinliği — Lütfen tüm soruları dikkatle okuyup yanıtlayınız.</p>
+  </div>
+
+  <!-- Sonuç kartı -->
+  <div class="card" id="resultCard">
+    <h2>📊 Değerlendirme Sonucu</h2>
+    <p id="studentSummary" style="font-size:1.05rem; font-weight:600; margin:0 0 6px 0;"></p>
+    <div class="score-badge" id="scoreBadge">0 / 100</div>
+    <div class="score-breakdown" id="scoreBreakdown"></div>
+    <p id="detailSummary" style="color:var(--muted); margin:4px 0 0 0; font-size:0.9rem;"></p>
+
+    <textarea class="report-preview" id="reportPreview" readonly></textarea>
+    <div class="copy-status" id="copyStatus"></div>
+
+    <div class="btn-row">
+      <button type="button" onclick="copyResultSummary()">📋 Raporu Kopyala</button>
+      <button type="button" class="btn-link btn-whatsapp" onclick="sendWhatsApp()">📲 WhatsApp ile Öğretmene Gönder</button>
+      <button type="button" class="btn-secondary" onclick="window.print()">🖨️ Yazdır / PDF Kaydet</button>
+    </div>
+  </div>
+
+  <div class="validation-banner" id="validationBanner"></div>
+
+  <div id="quizForm">
+
+    <!-- Öğrenci bilgileri -->
+    <div class="card" id="card_student">
+      <div class="grid-3">
+        <div>
+          <div class="question-title" style="margin-bottom:8px;">Adı Soyadı <span class="required-star">*</span></div>
+          <input type="text" id="studentName" placeholder="Öğrencinin adı soyadı" autocomplete="off" autocorrect="off" autocapitalize="words">
+        </div>
+        <div>
+          <div class="question-title" style="margin-bottom:8px;">Sınıfı <span class="required-star">*</span></div>
+          <input type="text" id="studentClass" placeholder="Örn: 3/A" autocomplete="off" autocorrect="off" autocapitalize="off">
+        </div>
+        <div>
+          <div class="question-title" style="margin-bottom:8px;">No <span class="required-star">*</span></div>
+          <input type="text" id="studentNo" placeholder="Örn: 12" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="numeric">
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. AÇIK UÇLU -->
+    <div class="section-banner">1. Açık uçlu sorular</div>
+    <div class="section-desc">Soruları kısa ve açık cevaplarla yanıtlayınız. (5 × 6 = 30 puan) Cevaplar dereceli ölçüte göre otomatik puanlanır.</div>
+
+    <div class="card" id="card_a1">
+      <div class="question-header"><div class="question-title">1. Hikâyedeki gizemli bahçede yaşayan yaşlı çiftin adları nedir? <span class="required-star">*</span></div><span class="point-tag">6 Puan</span></div>
+      <textarea id="a1" placeholder="Cevabınızı yazınız..." autocorrect="off" autocapitalize="sentences"></textarea>
+      <div class="feedback" id="fb_a1"></div>
+    </div>
+
+    <div class="card" id="card_a2">
+      <div class="question-header"><div class="question-title">2. Çiçek ve Erdem’in merak ettiği ev hangi sokaktaydı? <span class="required-star">*</span></div><span class="point-tag">6 Puan</span></div>
+      <textarea id="a2" placeholder="Cevabınızı yazınız..." autocorrect="off" autocapitalize="sentences"></textarea>
+      <div class="feedback" id="fb_a2"></div>
+    </div>
+
+    <div class="card" id="card_a3">
+      <div class="question-header"><div class="question-title">3. Gizemli evdeki yaşayanlar mutfaktaki yiyecek artıklarını ve bitki kalıntılarını nasıl değerlendiriyordu? <span class="required-star">*</span></div><span class="point-tag">6 Puan</span></div>
+      <textarea id="a3" placeholder="Cevabınızı yazınız..." autocorrect="off" autocapitalize="sentences"></textarea>
+      <div class="feedback" id="fb_a3"></div>
+    </div>
+
+    <div class="card" id="card_a4">
+      <div class="question-header"><div class="question-title">4. Erdem ve Çiçek’in yakan top oyununda vurulmalarının nedeni nedir? <span class="required-star">*</span></div><span class="point-tag">6 Puan</span></div>
+      <textarea id="a4" placeholder="Cevabınızı yazınız..." autocorrect="off" autocapitalize="sentences"></textarea>
+      <div class="feedback" id="fb_a4"></div>
+    </div>
+
+    <div class="card" id="card_a5">
+      <div class="question-header"><div class="question-title">5. Çekim günü bahçeye gelen yönetmen kimdir? <span class="required-star">*</span></div><span class="point-tag">6 Puan</span></div>
+      <textarea id="a5" placeholder="Cevabınızı yazınız..." autocorrect="off" autocapitalize="sentences"></textarea>
+      <div class="feedback" id="fb_a5"></div>
+    </div>
+
+    <!-- 2. EŞLEŞTİRME -->
+    <div class="section-banner">2. Eşleştirme</div>
+    <div class="section-desc">Sözcük ve deyimleri anlamlarıyla eşleştiriniz. (5 × 3 = 15 puan)</div>
+
+    <div class="card" id="card_b1">
+      <div class="question-header"><div class="question-title">1. Kozalak <span class="required-star">*</span></div><span class="point-tag">3 Puan</span></div>
+      <select id="b1">
+        <option value="">Anlamını seçiniz...</option>
+        <option value="A">A) Birbirine çok yakın, iç içe olmak</option>
+        <option value="B">B) Organik atıkların çürütülmesiyle elde edilen gübre</option>
+        <option value="C">C) Çam ağacının sert, kabuklu meyvesi</option>
+        <option value="D">D) Etrafında olup bitenden habersiz olmak</option>
+        <option value="E">E) Merak uyandırıp sürekli aklını meşgul etmek</option>
+      </select>
+      <div class="feedback" id="fb_b1"></div>
+    </div>
+
+    <div class="card" id="card_b2">
+      <div class="question-header"><div class="question-title">2. Hanımeli <span class="required-star">*</span></div><span class="point-tag">3 Puan</span></div>
+      <select id="b2">
+        <option value="">Anlamını seçiniz...</option>
+        <option value="A">A) Bahçe duvarının üzerinden sarkan, kokulu tırmanıcı bitki</option>
+        <option value="B">B) Organik atıkların çürütülmesiyle elde edilen gübre</option>
+        <option value="C">C) Çam ağacının sert, kabuklu meyvesi</option>
+        <option value="D">D) Evlerin önünde veya yanında, üstü örtülü oturma alanı</option>
+        <option value="E">E) Merak uyandırıp sürekli aklını meşgul etmek</option>
+      </select>
+      <div class="feedback" id="fb_b2"></div>
+    </div>
+
+    <div class="card" id="card_b3">
+      <div class="question-header"><div class="question-title">3. Veranda <span class="required-star">*</span></div><span class="point-tag">3 Puan</span></div>
+      <select id="b3">
+        <option value="">Anlamını seçiniz...</option>
+        <option value="A">A) Birbirine çok yakın, iç içe olmak</option>
+        <option value="B">B) Organik atıkların çürütülmesiyle elde edilen gübre</option>
+        <option value="C">C) Çam ağacının sert, kabuklu meyvesi</option>
+        <option value="D">D) Evlerin önünde veya yanında, üstü örtülü ve açık oturma alanı</option>
+        <option value="E">E) Merak uyandırıp sürekli aklını meşgul etmek</option>
+      </select>
+      <div class="feedback" id="fb_b3"></div>
+    </div>
+
+    <div class="card" id="card_b4">
+      <div class="question-header"><div class="question-title">4. Dünyadan kopmuş gibi <span class="required-star">*</span></div><span class="point-tag">3 Puan</span></div>
+      <select id="b4">
+        <option value="">Anlamını seçiniz...</option>
+        <option value="A">A) Birbirine çok yakın, iç içe olmak</option>
+        <option value="B">B) Organik atıkların çürütülmesiyle elde edilen gübre</option>
+        <option value="C">C) Çam ağacının sert, kabuklu meyvesi</option>
+        <option value="D">D) Evlerin önünde veya yanında, üstü örtülü oturma alanı</option>
+        <option value="E">E) Büyük bir şaşkınlık ya da dalgınlıkla çevreyi unutmak</option>
+      </select>
+      <div class="feedback" id="fb_b4"></div>
+    </div>
+
+    <div class="card" id="card_b5">
+      <div class="question-header"><div class="question-title">5. Kompost <span class="required-star">*</span></div><span class="point-tag">3 Puan</span></div>
+      <select id="b5">
+        <option value="">Anlamını seçiniz...</option>
+        <option value="A">A) Bahçe duvarının üzerinden sarkan, kokulu tırmanıcı bitki</option>
+        <option value="B">B) Besin artıklarının çürütülerek elde edilen doğal besin karışımı</option>
+        <option value="C">C) Çam ağacının sert, kabuklu meyvesi</option>
+        <option value="D">D) Evlerin önünde veya yanında, üstü örtülü oturma alanı</option>
+        <option value="E">E) Büyük bir şaşkınlık ya da dalgınlıkla çevreyi unutmak</option>
+      </select>
+      <div class="feedback" id="fb_b5"></div>
+    </div>
+
+    <!-- 3. DOĞRU / YANLIŞ -->
+    <div class="section-banner">3. Doğru / Yanlış</div>
+    <div class="section-desc">Cümle doğruysa (D), yanlışsa (Y) seçiniz. (5 × 4 = 20 puan)</div>
+
+    <div class="card" id="card_c1">
+      <div class="question-header"><div class="question-title">1. Çocuklar Cikcik Sokak’ta rahatça oyun oynayamıyordu. <span class="required-star">*</span></div><span class="point-tag">4 Puan</span></div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="c1" value="D"> D (Doğru)</label>
+        <label class="radio-label"><input type="radio" name="c1" value="Y"> Y (Yanlış)</label>
+      </div>
+      <div class="feedback" id="fb_c1"></div>
+    </div>
+
+    <div class="card" id="card_c2">
+      <div class="question-header"><div class="question-title">2. Mutfakta kullanılan su, arıtma kutusundan geçip depoda biriktirilerek yeniden kullanılabilmektedir. <span class="required-star">*</span></div><span class="point-tag">4 Puan</span></div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="c2" value="D"> D (Doğru)</label>
+        <label class="radio-label"><input type="radio" name="c2" value="Y"> Y (Yanlış)</label>
+      </div>
+      <div class="feedback" id="fb_c2"></div>
+    </div>
+
+    <div class="card" id="card_c3">
+      <div class="question-header"><div class="question-title">3. Erdem ve Çiçek’in öğrendiği en gizemli şey gizemli evden hiç çöp çıkmıyor olmasıydı. <span class="required-star">*</span></div><span class="point-tag">4 Puan</span></div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="c3" value="D"> D (Doğru)</label>
+        <label class="radio-label"><input type="radio" name="c3" value="Y"> Y (Yanlış)</label>
+      </div>
+      <div class="feedback" id="fb_c3"></div>
+    </div>
+
+    <div class="card" id="card_c4">
+      <div class="question-header"><div class="question-title">4. Gizemli evin bahçesi çocuklardan başka kimsenin dikkatini çekmemiştir. <span class="required-star">*</span></div><span class="point-tag">4 Puan</span></div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="c4" value="D"> D (Doğru)</label>
+        <label class="radio-label"><input type="radio" name="c4" value="Y"> Y (Yanlış)</label>
+      </div>
+      <div class="feedback" id="fb_c4"></div>
+    </div>
+
+    <div class="card" id="card_c5">
+      <div class="question-header"><div class="question-title">5. Bahçede kullanılan elektrik dışarıdan gelen kablolarla sağlanmaktadır. <span class="required-star">*</span></div><span class="point-tag">4 Puan</span></div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="c5" value="D"> D (Doğru)</label>
+        <label class="radio-label"><input type="radio" name="c5" value="Y"> Y (Yanlış)</label>
+      </div>
+      <div class="feedback" id="fb_c5"></div>
+    </div>
+
+    <!-- 4. BOŞLUK DOLDURMA -->
+    <div class="section-banner">4. Boşluk doldurma</div>
+    <div class="section-desc">Boşlukları uygun sözcüklerle doldurunuz. (5 × 4 = 20 puan)</div>
+
+    <div class="card" id="wordBank">
+      <div class="question-title" style="margin-bottom:10px;">Kelime kutusu</div>
+      <div class="chip-group">
+        <span class="word-chip" onclick="fillWord('hanımeli')">hanımeli</span>
+        <span class="word-chip" onclick="fillWord('yasemin')">yasemin</span>
+        <span class="word-chip" onclick="fillWord('kozalak')">kozalak</span>
+        <span class="word-chip" onclick="fillWord('yağmur suyu')">yağmur suyu</span>
+        <span class="word-chip" onclick="fillWord('arıtma')">arıtma</span>
+        <span class="word-chip" onclick="fillWord('serçe')">serçe</span>
+        <span class="word-chip" onclick="fillWord('güneş')">güneş</span>
+        <span class="word-chip" onclick="fillWord('kompost')">kompost</span>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted); margin:10px 0 0 0;">Bir sözcüğe dokunup son seçtiğiniz boşluğa yerleştirebilir ya da sözcüğü kendiniz yazabilirsiniz.</p>
+    </div>
+
+    <div class="card" id="card_d1">
+      <div class="question-header"><div class="question-title">1. Evin bahçe duvarının üzerinden ........ ve ........ sarkıyordu. <span class="required-star">*</span></div><span class="point-tag">4 Puan</span></div>
+      <div class="fill-row">
+        <span class="fill-label">1. boşluk</span>
+        <input type="text" id="d1a" placeholder="Birinci sözcük" autocomplete="off" autocorrect="off" autocapitalize="off">
+        <input type="text" id="d1b" placeholder="İkinci sözcük" autocomplete="off" autocorrect="off" autocapitalize="off">
+      </div>
+      <div class="feedback" id="fb_d1"></div>
+    </div>
+
+    <div class="card" id="card_d2">
+      <div class="question-header"><div class="question-title">2. Salih amca, ........ kullanarak yaptığı oyuncaklarla çocukları şaşırtıyordu. <span class="required-star">*</span></div><span class="point-tag">4 Puan</span></div>
+      <input type="text" id="d2" placeholder="Sözcüğü yazınız" autocomplete="off" autocorrect="off" autocapitalize="off">
+      <div class="feedback" id="fb_d2"></div>
+    </div>
+
+    <div class="card" id="card_d3">
+      <div class="question-header"><div class="question-title">3. Evin saçaklarından gelen bir boru, ........ biriktirmek için bahçedeki depoya bağlanıyordu. <span class="required-star">*</span></div><span class="point-tag">4 Puan</span></div>
+      <input type="text" id="d3" placeholder="Sözcükleri yazınız" autocomplete="off" autocorrect="off" autocapitalize="off">
+      <div class="feedback" id="fb_d3"></div>
+    </div>
+
+    <div class="card" id="card_d4">
+      <div class="question-header"><div class="question-title">4. Mutfakta kullanılan su, ........ kutusundan geçip depoda birikerek yeniden kullanılabilir hâle gelir. <span class="required-star">*</span></div><span class="point-tag">4 Puan</span></div>
+      <input type="text" id="d4" placeholder="Sözcüğü yazınız" autocomplete="off" autocorrect="off" autocapitalize="off">
+      <div class="feedback" id="fb_d4"></div>
+    </div>
+
+    <div class="card" id="card_d5">
+      <div class="question-header"><div class="question-title">5. Ağaçlarda yaşayan ........ şarkısı da sokağın ismiyle aynıydı. <span class="required-star">*</span></div><span class="point-tag">4 Puan</span></div>
+      <input type="text" id="d5" placeholder="Sözcüğü yazınız" autocomplete="off" autocorrect="off" autocapitalize="off">
+      <div class="feedback" id="fb_d5"></div>
+    </div>
+
+    <!-- 5. ÇOKTAN SEÇMELİ -->
+    <div class="section-banner">5. Çoktan seçmeli</div>
+    <div class="section-desc">Her sorunun doğru cevabını işaretleyiniz. (5 × 3 = 15 puan)</div>
+
+    <div class="card" id="card_e1">
+      <div class="question-header"><div class="question-title">1. Çocuklar gizemli evle ilgili en çok hangi özelliği tuhaf bulmuştur? <span class="required-star">*</span></div><span class="point-tag">3 Puan</span></div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="e1" value="A"> A) Evin hiç penceresinin olmaması</label>
+        <label class="radio-label"><input type="radio" name="e1" value="B"> B) Sokakta hiç ağaç bulunmaması</label>
+        <label class="radio-label"><input type="radio" name="e1" value="C"> C) Evin kapısının kilitli olması</label>
+        <label class="radio-label"><input type="radio" name="e1" value="D"> D) Evden hiç çöp çıkmaması</label>
+      </div>
+      <div class="feedback" id="fb_e1"></div>
+    </div>
+
+    <div class="card" id="card_e2">
+      <div class="question-header"><div class="question-title">2. Aşağıdakilerden hangisi metinde bahçede yetiştiği belirtilen bitkilerden biridir? <span class="required-star">*</span></div><span class="point-tag">3 Puan</span></div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="e2" value="A"> A) Nane</label>
+        <label class="radio-label"><input type="radio" name="e2" value="B"> B) Zeytin</label>
+        <label class="radio-label"><input type="radio" name="e2" value="C"> C) Buğday</label>
+        <label class="radio-label"><input type="radio" name="e2" value="D"> D) Çilek</label>
+      </div>
+      <div class="feedback" id="fb_e2"></div>
+    </div>
+
+    <div class="card" id="card_e3">
+      <div class="question-header"><div class="question-title">3. Salih amcanın kompost sandığına hangi atıklar konur? <span class="required-star">*</span></div><span class="point-tag">3 Puan</span></div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="e3" value="A"> A) Cam şişeler ve metal kutular</label>
+        <label class="radio-label"><input type="radio" name="e3" value="B"> B) Gazete ve kartonlar</label>
+        <label class="radio-label"><input type="radio" name="e3" value="C"> C) Yiyecek artıkları ve yumurta kabukları</label>
+        <label class="radio-label"><input type="radio" name="e3" value="D"> D) Pil ve elektronik atıklar</label>
+      </div>
+      <div class="feedback" id="fb_e3"></div>
+    </div>
+
+    <div class="card" id="card_e4">
+      <div class="question-header"><div class="question-title">4. Evin saçaklarından gelen borunun bir depoya bağlanmasının temel nedeni nedir? <span class="required-star">*</span></div><span class="point-tag">3 Puan</span></div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="e4" value="A"> A) Kuşlara yuva yapmak</label>
+        <label class="radio-label"><input type="radio" name="e4" value="B"> B) Yağmur suyunu biriktirmek</label>
+        <label class="radio-label"><input type="radio" name="e4" value="C"> C) Dumanı dışarı atmak</label>
+        <label class="radio-label"><input type="radio" name="e4" value="D"> D) Işıklandırma kablosu geçirmek</label>
+      </div>
+      <div class="feedback" id="fb_e4"></div>
+    </div>
+
+    <div class="card" id="card_e5">
+      <div class="question-header"><div class="question-title">5. Bahçedeki ‘birbirine bağlı düzen’ en iyi aşağıdakilerden hangisiyle açıklanır? <span class="required-star">*</span></div><span class="point-tag">3 Puan</span></div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="e5" value="A"> A) Atık ve kaynakların dönüştürülerek döngü içinde yeniden kullanılmasıyla</label>
+        <label class="radio-label"><input type="radio" name="e5" value="B"> B) Kaynakların tek kullanımlık tüketilmesiyle</label>
+        <label class="radio-label"><input type="radio" name="e5" value="C"> C) Atıkların ayrıştırılmadan yakılmasıyla</label>
+        <label class="radio-label"><input type="radio" name="e5" value="D"> D) Yalnızca hazır gıda ve paketli ürün tüketilmesiyle</label>
+      </div>
+      <div class="feedback" id="fb_e5"></div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" onclick="runEvaluate()">✅ Gönder ve Değerlendir</button>
+      <button type="button" class="btn-secondary" onclick="resetForm()">🔄 Formu Temizle</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==========================================
+  // CEVAP ANAHTARI
+  // ==========================================
+  var MATCH_KEY = {
+    b1: { ans: 'C', label: 'C) Çam ağacının sert, kabuklu meyvesi (Kozalak)' },
+    b2: { ans: 'A', label: 'A) Bahçe duvarının üzerinden sarkan, kokulu tırmanıcı bitki (Hanımeli)' },
+    b3: { ans: 'D', label: 'D) Evlerin önünde veya yanında, üstü örtülü ve açık oturma alanı (Veranda)' },
+    b4: { ans: 'E', label: 'E) Büyük bir şaşkınlık ya da dalgınlıkla çevreyi unutmak (Dünyadan kopmuş gibi)' },
+    b5: { ans: 'B', label: 'B) Besin artıklarının çürütülerek elde edilen doğal besin karışımı (Kompost)' }
+  };
+  var TF_KEY = {
+    c1: { ans: 'Y', label: 'Y (Yanlış) — Çocuklar rahatça oynuyordu.' },
+    c2: { ans: 'D', label: 'D (Doğru)' },
+    c3: { ans: 'D', label: 'D (Doğru) — En tuhaf şey, evden hiç çöp çıkmamasıydı.' },
+    c4: { ans: 'Y', label: 'Y (Yanlış)' },
+    c5: { ans: 'Y', label: 'Y (Yanlış) — Elektrik verandadaki güneş panellerinden üretilir.' }
+  };
+  var MC_KEY = {
+    e1: { ans: 'D', label: 'D) Evden hiç çöp çıkmaması' },
+    e2: { ans: 'A', label: 'A) Nane' },
+    e3: { ans: 'C', label: 'C) Yiyecek artıkları ve yumurta kabukları' },
+    e4: { ans: 'B', label: 'B) Yağmur suyunu biriktirmek' },
+    e5: { ans: 'A', label: 'A) Atık ve kaynakların dönüştürülerek döngü içinde yeniden kullanılması' }
+  };
+
+  var lastSummaryText = "";
+
+  // ==========================================
+  // YARDIMCI FONKSİYONLAR
+  // ==========================================
+  // Türkçe harfleri sadeleştirir: büyük/küçük harf ve aksan farklarını yok sayar.
+  function fold(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/İ/g, "i")
+      .replace(/I/g, "ı")
+      .toLowerCase()
+      .replace(/ı/g, "i")
+      .replace(/ğ/g, "g")
+      .replace(/ü/g, "u")
+      .replace(/ş/g, "s")
+      .replace(/ö/g, "o")
+      .replace(/ç/g, "c")
+      .replace(/â/g, "a")
+      .replace(/î/g, "i")
+      .replace(/û/g, "u")
+      .replace(/[.,;:!?'"()\-–]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  // Tam eşleşme: girdi, kabul edilen biçimlerden biriyle birebir aynı olmalı.
+  function exactAny(value, list) {
+    var f = fold(value);
+    for (var i = 0; i < list.length; i++) {
+      if (f === fold(list[i])) return true;
+    }
+    return false;
+  }
+
+  // Ön ek eşleşmesi: sözcük kökü ile başlamalı ve kısa olmalı (ör. "kozalakları").
+  function startsWithStem(value, stem, maxLen) {
+    var f = fold(value);
+    return f.indexOf(fold(stem)) === 0 && f.length <= maxLen;
+  }
+
+  var lastBlankId = null;
+  ['d1a','d1b','d2','d3','d4','d5'].forEach(function(id) {
+    document.getElementById(id).addEventListener('focus', function() { lastBlankId = id; });
+  });
+  function fillWord(word) {
+    var ids = ['d1a','d1b','d2','d3','d4','d5'];
+    var target = lastBlankId ? document.getElementById(lastBlankId) : null;
+    if (!target) {
+      for (var i = 0; i < ids.length; i++) {
+        if (!document.getElementById(ids[i]).value.trim()) { target = document.getElementById(ids[i]); break; }
+      }
+    }
+    if (!target) return;
+    target.value = word;
+    var card = target.closest ? target.closest('.card') : null;
+    if (card) card.classList.remove('missing-error');
+  }
+
+  function getRadioValue(name) {
+    var radios = document.getElementsByName(name);
+    for (var i = 0; i < radios.length; i++) {
+      if (radios[i].checked) return radios[i].value;
+    }
+    return "";
+  }
+
+  function safeScrollTo(el) {
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 16;
+    window.scrollTo(0, y < 0 ? 0 : y);
+  }
+
+  function showFeedback(id, state, message) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (state === 'correct') {
+      el.className = 'feedback correct';
+      el.innerHTML = '✔️ ' + message;
+    } else if (state === 'info') {
+      el.className = 'feedback info';
+      el.innerHTML = 'ℹ️ ' + message;
+    } else {
+      el.className = 'feedback wrong';
+      el.innerHTML = '❌ ' + message;
+    }
+  }
+
+  function clearFeedback() {
+    var fbs = document.querySelectorAll('.feedback');
+    for (var i = 0; i < fbs.length; i++) {
+      fbs[i].className = 'feedback';
+      fbs[i].innerHTML = '';
+    }
+  }
+
+  // ==========================================
+  // ZORUNLU ALAN KONTROLÜ
+  // ==========================================
+  function validateAllFields() {
+    var cards = document.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) cards[i].classList.remove('missing-error');
+    var banner = document.getElementById('validationBanner');
+    banner.style.display = 'none';
+
+    var firstMissing = null;
+    var label = "";
+
+    function flag(cardId, msg) {
+      var c = document.getElementById(cardId);
+      c.classList.add('missing-error');
+      if (!firstMissing) {
+        firstMissing = c;
+        label = msg;
+      }
+    }
+
+    if (!document.getElementById('studentName').value.trim() ||
+        !document.getElementById('studentClass').value.trim() ||
+        !document.getElementById('studentNo').value.trim()) {
+      flag('card_student', "Lütfen Adı Soyadı, Sınıfı ve No alanlarını doldurunuz.");
+    }
+
+    for (var a = 1; a <= 5; a++) {
+      if (!document.getElementById('a' + a).value.trim()) {
+        flag('card_a' + a, "Lütfen 1. bölüm " + a + ". soruyu yanıtlayınız.");
+      }
+    }
+    for (var b = 1; b <= 5; b++) {
+      if (!document.getElementById('b' + b).value) {
+        flag('card_b' + b, "Lütfen 2. bölüm " + b + ". eşleştirmeyi seçiniz.");
+      }
+    }
+    for (var c = 1; c <= 5; c++) {
+      if (!getRadioValue('c' + c)) {
+        flag('card_c' + c, "Lütfen 3. bölüm " + c + ". cümleyi işaretleyiniz.");
+      }
+    }
+    for (var d = 1; d <= 5; d++) {
+      var ids = (d === 1) ? ['d1a', 'd1b'] : ['d' + d];
+      for (var k = 0; k < ids.length; k++) {
+        if (!document.getElementById(ids[k]).value.trim()) {
+          flag('card_d' + d, "Lütfen 4. bölüm " + d + ". soruyu doldurunuz.");
+          break;
+        }
+      }
+    }
+    for (var e = 1; e <= 5; e++) {
+      if (!getRadioValue('e' + e)) {
+        flag('card_e' + e, "Lütfen 5. bölüm " + e + ". soruyu işaretleyiniz.");
+      }
+    }
+
+    if (firstMissing) {
+      firstMissing.classList.add('missing-error');
+      banner.textContent = "⚠️ " + label;
+      banner.style.display = 'block';
+      safeScrollTo(firstMissing);
+      return false;
+    }
+    return true;
+  }
+
+  // ==========================================
+  // 1. AÇIK UÇLU – DERECELİ PUANLAMA (5 × 6 = 30 puan)
+  // Kavramlar tam sözcük veya kök eşleşmesiyle aranır.
+  // Tek bir genel kelime (örn. "depo", "oyuncak") tam puan kazandırmaz.
+  // ==========================================
+  var QUESTION_WORDS = ['mu', 'mi', 'nasil', 'neden', 'ne', 'nedir', 'acaba', 'nicin'];
+
+  function tokensOf(raw) {
+    var f = fold(raw);
+    return f ? f.split(' ') : [];
+  }
+  function hasStem(tokens, stem) {
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].indexOf(stem) === 0) return true;
+    }
+    return false;
+  }
+  function hasWord(tokens, word) {
+    return tokens.indexOf(word) !== -1;
+  }
+  function isQuestionSentence(tokens) {
+    for (var i = 0; i < tokens.length; i++) {
+      if (QUESTION_WORDS.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  // Soru 1: Yaşlı çiftin adları (Aynur ve Salih) — 6 / 3 / 0
+  function scoreOpen1(raw) {
+    var t = tokensOf(raw);
+    var a = hasStem(t, 'aynur');
+    var s = hasStem(t, 'salih');
+    if (a && s) return { pts: 6, level: 'Tam' };
+    if (a || s) return { pts: 3, level: 'Kısmi' };
+    return { pts: 0, level: 'Yanlış' };
+  }
+
+  // Soru 2: Sokağın adı (Cikcik Sokağı) — 6 / 3 / 0
+  function scoreOpen2(raw) {
+    var t = tokensOf(raw);
+    if (hasStem(t, 'cikcik')) return { pts: 6, level: 'Tam' };
+    if (hasStem(t, 'cikmaz') || hasWord(t, 'dar')) return { pts: 3, level: 'Kısmi' };
+    return { pts: 0, level: 'Yanlış' };
+  }
+
+  // Soru 3: Yiyecek artıkları → kompost/gübre → bitkilere besin — 6 / 4 / 2 / 0
+  function scoreOpen3(raw) {
+    var t = tokensOf(raw);
+    var komp = hasStem(t, 'kompost') || hasStem(t, 'gubre');
+    var bitki = hasStem(t, 'bitki') || hasStem(t, 'cicek') || hasStem(t, 'agac') || hasStem(t, 'besin');
+    if (komp && bitki) return { pts: 6, level: 'Tam' };
+    if (komp) return { pts: 4, level: 'Kısmi' };
+    if (hasStem(t, 'ayir') || hasStem(t, 'donustur')) return { pts: 2, level: 'Az' };
+    return { pts: 0, level: 'Yanlış' };
+  }
+
+  // Soru 4: Vurulmalarının nedeni — "Gizemli evin kapısına bakakaldıkları için" — 6 / 3 / 0
+  function scoreOpen4(raw) {
+    var t = tokensOf(raw);
+    var kapi = hasStem(t, 'kapi');
+    var bak = hasStem(t, 'bak');
+    if (kapi && bak) return { pts: 6, level: 'Tam' };
+    if (kapi || bak) return { pts: 3, level: 'Kısmi' };
+    return { pts: 0, level: 'Yanlış' };
+  }
+
+  // Soru 5: Yönetmen (Erdem’in annesi) — 6 / 3 / 0
+  function scoreOpen5(raw) {
+    var t = tokensOf(raw);
+    if (hasStem(t, 'aynur') || hasStem(t, 'salih')) return { pts: 0, level: 'Yanlış' };
+    if (hasStem(t, 'erdem') && hasStem(t, 'anne')) return { pts: 6, level: 'Tam' };
+    if (hasStem(t, 'yonetmen') || hasStem(t, 'anne')) return { pts: 3, level: 'Kısmi' };
+    return { pts: 0, level: 'Yanlış' };
+  }
+
+  // ==========================================
+  // DEĞERLENDİRME
+  // 1. Açık uçlu (dereceli, otomatik): 30 puan
+  // 2–5. Objektif bölümler (otomatik): 70 puan
+  // ==========================================
+  // Gönder butonu: iOS'ta açık klavye dokunuşu yutabildiği için önce odağı bırakır.
+  // Beklenmeyen bir hata olursa ekranda gösterilir.
+  function runEvaluate() {
+    try {
+      if (document.activeElement && document.activeElement.blur) {
+        document.activeElement.blur();
+      }
+      evaluateForm();
+    } catch (err) {
+      var b = document.getElementById('validationBanner');
+      b.textContent = '⚠️ Değerlendirme sırasında hata oluştu: ' + (err && err.message ? err.message : String(err));
+      b.style.display = 'block';
+    }
+  }
+
+  function evaluateForm() {
+    lastSummaryText = ""; // Her gönderimde rapor yeniden üretilir
+    if (!validateAllFields()) return;
+
+    clearFeedback();
+
+    // 1. Açık uçlu
+    var openFns = [scoreOpen1, scoreOpen2, scoreOpen3, scoreOpen4, scoreOpen5];
+    var openExpect = [
+      'Aynur ve Salih',
+      'Cikcik Sokağı',
+      'Yiyecek artıklarını kompost sandığında gübreye dönüştürüp bitkilere besin olarak kullanıyorlar',
+      'Gizemli evin kapısına bakakaldıkları için',
+      "Erdem'in annesi"
+    ];
+    var scoreOpenTotal = 0;
+    var openReport = [];
+    for (var o = 1; o <= 5; o++) {
+      var raw = document.getElementById('a' + o).value.trim();
+      var r = openFns[o - 1](raw);
+      scoreOpenTotal += r.pts;
+      var state = r.pts === 6 ? 'correct' : (r.pts > 0 ? 'info' : 'wrong');
+      var msg = r.pts === 6
+        ? 'Tam puan (6/6).'
+        : (r.pts > 0 ? 'Kısmi (' + r.pts + '/6). ' : 'Puan: 0/6. ') + 'Beklenen: ' + openExpect[o - 1];
+      showFeedback('fb_a' + o, state, msg);
+      openReport.push('  ' + o + '. (' + r.pts + '/6, ' + r.level + ') ' + raw +
+        (r.pts < 6 ? ' [Beklenen: ' + openExpect[o - 1] + ']' : ''));
+    }
+
+    // 2. Eşleştirme (5 × 3)
+    var scoreMatch = 0;
+    var matchReport = [];
+    for (var i = 1; i <= 5; i++) {
+      var id = 'b' + i;
+      var val = document.getElementById(id).value;
+      var ok = val === MATCH_KEY[id].ans;
+      if (ok) scoreMatch += 3;
+      showFeedback('fb_' + id, ok ? 'correct' : 'wrong',
+        (ok ? 'Doğru! (3/3)' : 'Yanlış (0/3) — Doğru cevap: ' + MATCH_KEY[id].label));
+      matchReport.push('  ' + i + '. ' + (ok ? '✔️ (3p)' : '❌ (0p)') + ' ' + val +
+        (ok ? '' : ' [Doğrusu: ' + MATCH_KEY[id].ans + ']'));
+    }
+
+    // 3. Doğru / Yanlış (5 × 4)
+    var scoreTF = 0;
+    var tfReport = [];
+    for (var j = 1; j <= 5; j++) {
+      var tid = 'c' + j;
+      var sel = getRadioValue(tid);
+      var tok = sel === TF_KEY[tid].ans;
+      if (tok) scoreTF += 4;
+      showFeedback('fb_' + tid, tok ? 'correct' : 'wrong',
+        (tok ? 'Doğru! (4/4)' : 'Yanlış (0/4) — Doğru cevap: ' + TF_KEY[tid].label));
+      tfReport.push('  ' + j + '. ' + sel + (tok ? ' ✔️ (4p)' : ' ❌ (0p) [Doğrusu: ' + TF_KEY[tid].ans + ']'));
+    }
+
+    // 4. Boşluk doldurma (1. soru 2 boşluk: her biri 2 puan; diğerleri 4 puan)
+    var scoreFill = 0;
+    var fillReport = [];
+    var a1 = document.getElementById('d1a').value;
+    var b1v = document.getElementById('d1b').value;
+    var fa = fold(a1), fb = fold(b1v);
+    var setOK = ['hanimeli', 'yasemin'];
+    var okA = fa !== fb && setOK.indexOf(fa) !== -1;
+    var okB = fa !== fb && setOK.indexOf(fb) !== -1;
+    if (okA) scoreFill += 2;
+    if (okB) scoreFill += 2;
+    var d1pts = (okA ? 2 : 0) + (okB ? 2 : 0);
+    showFeedback('fb_d1', d1pts === 4 ? 'correct' : 'wrong',
+      d1pts === 4
+        ? 'Doğru! (4/4)'
+        : 'Puan: ' + d1pts + '/4. Doğru cevaplar: <strong>hanımeli</strong> ve <strong>yasemin</strong> (sırası önemli değil).');
+    fillReport.push('  1. ' + a1 + ' / ' + b1v + ' -> ' + d1pts + '/4');
+
+    var fillItems = [
+      { id: 'd2', ok: startsWithStem(document.getElementById('d2').value, 'kozalak', 20), label: 'kozalak(ları)' },
+      { id: 'd3', ok: exactAny(document.getElementById('d3').value, ['yağmur suyu', 'yağmur suyunu', 'yağmursuyu', 'yağmursuyunu']), label: 'yağmur suyunu' },
+      { id: 'd4', ok: exactAny(document.getElementById('d4').value, ['arıtma']), label: 'arıtma' },
+      { id: 'd5', ok: startsWithStem(document.getElementById('d5').value, 'serçe', 15), label: 'serçelerin' }
+    ];
+    for (var k = 0; k < fillItems.length; k++) {
+      var it = fillItems[k];
+      if (it.ok) scoreFill += 4;
+      showFeedback('fb_' + it.id, it.ok ? 'correct' : 'wrong',
+        (it.ok ? 'Doğru! (4/4)' : 'Yanlış (0/4) — Doğru cevap: <strong>' + it.label + '</strong>'));
+      fillReport.push('  ' + (k + 2) + '. ' + document.getElementById(it.id).value +
+        (it.ok ? ' ✔️ (4p)' : ' ❌ (0p) [Doğrusu: ' + it.label + ']'));
+    }
+
+    // 5. Çoktan seçmeli (5 × 3)
+    var scoreMC = 0;
+    var mcReport = [];
+    for (var m = 1; m <= 5; m++) {
+      var mid = 'e' + m;
+      var msel = getRadioValue(mid);
+      var mok = msel === MC_KEY[mid].ans;
+      if (mok) scoreMC += 3;
+      showFeedback('fb_' + mid, mok ? 'correct' : 'wrong',
+        (mok ? 'Doğru! (3/3)' : 'Yanlış (0/3) — Doğru cevap: ' + MC_KEY[mid].label));
+      mcReport.push('  ' + m + '. ' + msel + (mok ? ' ✔️ (3p)' : ' ❌ (0p) [Doğrusu: ' + MC_KEY[mid].ans + ']'));
+    }
+
+    var total = scoreOpenTotal + scoreMatch + scoreTF + scoreFill + scoreMC;
+
+    var name = document.getElementById('studentName').value.trim();
+    var cls = document.getElementById('studentClass').value.trim();
+    var no = document.getElementById('studentNo').value.trim();
+
+    document.getElementById('studentSummary').textContent = 'Öğrenci: ' + name + ' | Sınıf: ' + cls + ' | No: ' + no;
+    document.getElementById('scoreBadge').textContent = 'Toplam Puan: ' + total + ' / 100';
+    document.getElementById('scoreBreakdown').innerHTML =
+      '<span class="breakdown-pill">1) Açık uçlu: ' + scoreOpenTotal + '/30</span>' +
+      '<span class="breakdown-pill">2) Eşleştirme: ' + scoreMatch + '/15</span>' +
+      '<span class="breakdown-pill">3) Doğru/Yanlış: ' + scoreTF + '/20</span>' +
+      '<span class="breakdown-pill">4) Boşluk: ' + scoreFill + '/20</span>' +
+      '<span class="breakdown-pill">5) Çoktan seçmeli: ' + scoreMC + '/15</span>';
+    document.getElementById('detailSummary').textContent =
+      'Açık uçlu bölüm dereceli ölçüte göre otomatik puanlandı. Raporu öğretmeninize gönderebilirsiniz.';
+
+    lastSummaryText =
+      '📚 GİZEMLİ BAHÇENİN SIRRI - HİKÂYE DEĞERLENDİRME\n' +
+      '👤 Öğrenci: ' + name + ' | Sınıf: ' + cls + ' | No: ' + no + '\n' +
+      '🏆 TOPLAM PUAN: ' + total + ' / 100\n' +
+      '   • 1) Açık Uçlu: ' + scoreOpenTotal + ' / 30\n' +
+      '   • 2) Eşleştirme: ' + scoreMatch + ' / 15\n' +
+      '   • 3) Doğru/Yanlış: ' + scoreTF + ' / 20\n' +
+      '   • 4) Boşluk Doldurma: ' + scoreFill + ' / 20\n' +
+      '   • 5) Çoktan Seçmeli: ' + scoreMC + ' / 15\n' +
+      '----------------------------------------\n' +
+      '📌 1) AÇIK UÇLU CEVAPLAR (' + scoreOpenTotal + '/30 Puan):\n' + openReport.join('\n') + '\n\n' +
+      '📌 2) EŞLEŞTİRME:\n' + matchReport.join('\n') + '\n\n' +
+      '📌 3) DOĞRU / YANLIŞ:\n' + tfReport.join('\n') + '\n\n' +
+      '📌 4) BOŞLUK DOLDURMA:\n' + fillReport.join('\n') + '\n\n' +
+      '📌 5) ÇOKTAN SEÇMELİ:\n' + mcReport.join('\n');
+
+    document.getElementById('reportPreview').value = lastSummaryText;
+    var resultCard = document.getElementById('resultCard');
+    resultCard.style.display = 'block';
+    document.getElementById('copyStatus').style.display = 'none';
+    safeScrollTo(resultCard);
+  }
+
+  // ==========================================
+  // KOPYALAMA
+  // ==========================================
+  function copyResultSummary() {
+    if (!lastSummaryText) return;
+    var statusEl = document.getElementById('copyStatus');
+    var previewEl = document.getElementById('reportPreview');
+
+    function showOk() {
+      statusEl.textContent = "✔️ Rapor panoya kopyalandı! WhatsApp'a yapıştırarak gönderebilirsiniz.";
+      statusEl.style.display = 'block';
+    }
+    function fallback() {
+      try {
+        previewEl.removeAttribute('readonly');
+        previewEl.focus();
+        previewEl.select();
+        previewEl.setSelectionRange(0, 999999);
+        var ok = document.execCommand('copy');
+        previewEl.setAttribute('readonly', 'readonly');
+        if (ok) {
+          showOk();
+        } else {
+          statusEl.textContent = "ℹ️ Metin seçildi. Basılı tutup 'Kopyala' diyebilirsiniz.";
+          statusEl.style.display = 'block';
+        }
+      } catch (err) {
+        statusEl.textContent = "ℹ️ Yukarıdaki kutudaki metni basılı tutarak kopyalayabilirsiniz.";
+        statusEl.style.display = 'block';
+      }
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(lastSummaryText).then(showOk).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  // ==========================================
+  // WHATSAPP
+  // Bağlantı, tıklama anında açılır (zamanlayıcı yok): mobil ve masaüstünde açılır pencere engellemesini önler.
+  // ==========================================
+  function sendWhatsApp() {
+    // Her paylaşımda cevaplar yeniden değerlendirilir; böylece rapor her zaman güncel olur.
+    evaluateForm();
+    if (!lastSummaryText) return; // Eksik alan varsa uyarı zaten gösterilmiştir
+    var statusEl = document.getElementById('copyStatus');
+    var url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(lastSummaryText);
+
+    if (url.length > 7000) {
+      // Çok uzun bağlantılar bazı tarayıcılarda açılmayabilir; metni kopyalamak daha güvenli.
+      copyResultSummary();
+      statusEl.textContent = "ℹ️ Rapor çok uzun. Metin kopyalandı; WhatsApp'ı açıp yapıştırarak gönderebilirsiniz.";
+      statusEl.style.display = 'block';
+      return;
+    }
+
+    var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = url;
+    } else {
+      window.open(url, "_blank");
+    }
+  }
+
+  // ==========================================
+  // FORMU SIFIRLA
+  // ==========================================
+  function resetForm() {
+    var texts = document.querySelectorAll('#quizForm input[type="text"], #quizForm textarea');
+    for (var i = 0; i < texts.length; i++) texts[i].value = '';
+    var radios = document.querySelectorAll('#quizForm input[type="radio"]');
+    for (var j = 0; j < radios.length; j++) radios[j].checked = false;
+    var selects = document.querySelectorAll('#quizForm select');
+    for (var k = 0; k < selects.length; k++) selects[k].value = '';
+    clearFeedback();
+    var cards = document.querySelectorAll('.card');
+    for (var c = 0; c < cards.length; c++) cards[c].classList.remove('missing-error');
+    document.getElementById('validationBanner').style.display = 'none';
+    document.getElementById('copyStatus').style.display = 'none';
+    document.getElementById('resultCard').style.display = 'none';
+    lastSummaryText = "";
+  }
+</script>
+
+</body>
+</html>
